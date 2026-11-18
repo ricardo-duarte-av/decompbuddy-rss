@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ace Combat 6: Fires of Liberation (GracemeriaRecomp) Recomp - Play It On PC</title>
+<meta name="description" content="A fan-made recomp of Ace Combat 6: Fires of Liberation (GracemeriaRecomp). Runs on Linux, Windows. Free - bring your own copy of the game and Decomp Buddy sets it up for you.">
+<link rel="canonical" href="https://decompbuddy.com/games/ace-combat-6-fires-of-liberation-gracemeriarecomp-xbox-360">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Decomp Buddy Blog" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="New Games In Decomp Buddy" href="/new-ports.xml">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:title" content="Ace Combat 6: Fires of Liberation (GracemeriaRecomp) Recomp - Play It On PC"><meta property="og:description" content="A fan-made recomp of Ace Combat 6: Fires of Liberation (GracemeriaRecomp). Runs on Linux, Windows. Free - bring your own copy of the game and Decomp Buddy sets it up for you."><meta property="og:image" content="https://cdn2.steamgriddb.com/grid/dddf3c81432b66702eb9aa3404e99fc5.png"><meta property="og:type" content="website"><meta property="og:url" content="https://decompbuddy.com/games/ace-combat-6-fires-of-liberation-gracemeriarecomp-xbox-360"><meta property="og:site_name" content="Decomp Buddy">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ace Combat 6: Fires of Liberation (GracemeriaRecomp) Recomp - Play It On PC"><meta name="twitter:description" content="A fan-made recomp of Ace Combat 6: Fires of Liberation (GracemeriaRecomp). Runs on Linux, Windows. Free - bring your own copy of the game and Decomp Buddy sets it up for you."><meta name="twitter:image" content="https://cdn2.steamgriddb.com/grid/dddf3c81432b66702eb9aa3404e99fc5.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Decomp Buddy","url":"https://decompbuddy.com/","logo":"https://decompbuddy.com/assets/icon.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decomp Buddy","item":"https://decompbuddy.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://decompbuddy.com/"},{"@type":"ListItem","position":3,"name":"Ace Combat 6: Fires of Liberation (GracemeriaRecomp)","item":"https://decompbuddy.com/games/ace-combat-6-fires-of-liberation-gracemeriarecomp-xbox-360"}]}</script>
+<style>
+/* The Tanooki look (16 Nov 2026, replacing the cartridge): near-black ground, panels a step up with a hairline edge,
+   system type, and color only where it means something. Tokens keep their old names so every page's styles follow. */
+:root { color-scheme:dark light; --bg:#0E0E10; --card:#1C1C1E; --raised:#2C2C2E; --ink:#EDEDED; --ink2:#C2C2C8; --muted:#8E8E93; --line:rgba(255,255,255,.13); --line2:rgba(255,255,255,.08); --gold:#FF6B9D; --on-gold:#0E0E10; --pink2:#FFB8CF; --on-pink2:#0E0E10; --good:#30D158; --ok:#30D158; --warn:#FFD60A; --bad:#FF453A; --focus:#7FB2E5;
+  --shell:var(--bg); --shell2:var(--raised); --window:var(--card); --windowfg:var(--ink); --field1:var(--bg); --field2:var(--bg); --pin:var(--gold);
+  --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif; --mono:ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace }
+@media (prefers-color-scheme: light) { :root { --bg:#F5F5F7; --card:#FFFFFF; --raised:#EFEFF2; --ink:#15151A; --ink2:#3A3A42; --muted:#6B6B72; --line:rgba(0,0,0,.14); --line2:rgba(0,0,0,.08); --gold:#C2457A; --on-gold:#FFFFFF; --pink2:#F9D0DE; --on-pink2:#15151A; --good:#1B9E3E; --ok:#1B9E3E; --warn:#9A6A00; --bad:#C8372B; --focus:#1C64B5 } }
+* { box-sizing:border-box } html { scroll-behavior:smooth; overflow-x:clip } @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto } * { transition:none !important; animation:none !important } }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--font); -webkit-font-smoothing:antialiased; min-height:100vh }
+a { color:inherit } :focus-visible { outline:2px solid var(--focus); outline-offset:2px; border-radius:0 }
+.mono { font-family:var(--mono) }
+.skip { position:absolute; left:-9999px } .skip:focus { left:12px; top:12px; background:var(--card); padding:8px 12px; border-radius:0; z-index:9 }
+/* header: brand, the games menu, the two actions */
+header.top { position:sticky; top:0; z-index:6; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:2px solid var(--gold) }
+header.top .in { max-width:1440px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:10px 18px; flex-wrap:wrap }
+.brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:700; font-size:16px; letter-spacing:-.01em; white-space:nowrap }
+.brand .logo { width:38px; height:38px; object-fit:contain; flex:none } .brand b { color:var(--gold); font-weight:800 }
+nav.main { display:flex; gap:2px; align-items:center; min-width:0; overflow-x:auto; scrollbar-width:none } nav.main::-webkit-scrollbar { display:none }
+nav.main a { color:var(--muted); text-decoration:none; padding:7px 12px; border-radius:0; font-weight:600; font-size:14px; white-space:nowrap; border:1px solid transparent } nav.main a:hover { color:var(--ink); background:var(--card) } nav.main a[aria-current] { color:var(--ink); background:var(--card); border-color:var(--line2) }
+header.top .acts { margin-left:auto; display:flex; gap:8px; align-items:center }
+@media (max-width:760px) { header.top .in { padding:10px 16px } nav.main { order:3; width:100%; margin:0 -4px } header.top .acts .btn:not(.gold) { display:none } .hostbar { font-size:13.5px } .hostbar .in { padding:10px 16px } }
+/* page column */
+.field { max-width:1120px; margin:0 auto; padding:28px 24px 40px } .field.wide { max-width:1440px } @media (max-width:640px) { .field { padding:20px 16px 32px } }
+main { padding:8px 0 40px; position:relative; z-index:0 }
+.gback { position:absolute; left:calc(50% - 50vw); right:calc(50% - 50vw); top:-36px; height:620px; z-index:-1; overflow:hidden; pointer-events:none; -webkit-mask-image:radial-gradient(ellipse 60% 100% at 40% 0, #000 25%, transparent 78%); mask-image:radial-gradient(ellipse 60% 100% at 40% 0, #000 25%, transparent 78%) } .gback::before { content:""; position:absolute; inset:-80px; background:var(--cover) center/cover; filter:blur(70px) saturate(1.4); opacity:.4 } .gback::after { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, transparent 20%, var(--bg) 96%) } @media (prefers-color-scheme: light) { .gback::before { opacity:.3 } }
+h1 { font-size:clamp(32px, 5vw, 50px); line-height:1.04; margin:0 0 16px; letter-spacing:-.035em; font-weight:700 } h2 { font-size:clamp(22px, 2.6vw, 28px); margin:0 0 12px; letter-spacing:-.02em; font-weight:700; line-height:1.15 } h3 { font-size:17px; margin:0 0 6px; font-weight:600 }
+.eyebrow { font-size:12px; color:var(--muted); margin:0 0 10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em } .eyebrow b { color:var(--gold) }
+.lede { font-size:18px; line-height:1.5; color:var(--muted); max-width:660px; margin:0 0 26px }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--pink2); color:var(--on-pink2); text-decoration:none; font:600 14px/1 var(--font); padding:11px 16px; border-radius:0; border:1px solid transparent; cursor:pointer } .btn:hover { filter:brightness(1.05) } .btn:active { transform:translateY(.5px) }
+.btn.gold { background:var(--gold); border-color:transparent; color:var(--on-gold) } .btn.gold:hover { filter:brightness(1.06) } .btn.ghost { background:transparent; color:var(--ink); border-color:var(--pink2) } .btn.small { padding:8px 13px; font-size:13px }
+.btns { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 26px; align-items:center }
+.hero { padding:20px 0 24px } .hero .lede { max-width:760px } .hero .art { margin-top:10px }
+.shot { width:100%; height:auto; border-radius:0; border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.35); display:block; background:#161614 }
+/* small panels for steps and lists */
+.mini { background:var(--card); border:1px solid var(--line2); border-radius:0; padding:16px; display:flex; flex-direction:column } .mini .label { margin:0 0 10px; font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; display:flex; justify-content:space-between }
+.mini p { margin:0 0 12px; color:var(--ink2); font-size:15px; line-height:1.5 } .mini .ridges { display:none }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin:22px 0 } .grid .mini { min-height:180px }
+section.block { margin:56px 0 }
+.press-card { display:flex; flex-direction:column; gap:8px; max-width:640px; padding:22px 24px; border-radius:0; background:var(--card); text-decoration:none; border:1px solid var(--line2) } .press-card:hover { border-color:var(--line) }
+.press-logo { display:flex; align-items:center; gap:10px; font-weight:600; font-size:20px } .press-kind, .press-by { font-size:13px; color:var(--muted) } .press-title { font-size:19px; font-weight:500 } .press-go { font-weight:600; color:var(--gold) }
+.feature { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:34px; align-items:center; margin:52px 0 } .feature:nth-child(even) .txt { order:2 } @media (max-width:860px) { .feature { grid-template-columns:1fr } .feature:nth-child(even) .txt { order:0 } }
+.feature ul { padding-left:0; list-style:none; margin:14px 0 0 } .feature li { margin:6px 0; padding-left:20px; position:relative; color:var(--ink2) } .feature li::before { content:""; position:absolute; left:3px; top:.65em; width:6px; height:6px; border-radius:50%; background:var(--muted) }
+.cap { font-family:var(--mono); font-size:12px; color:var(--muted); margin:10px 0 0; letter-spacing:.03em }
+.dl { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin:24px 0 } .dl .mini .btn { margin:4px 0 4px } .dl .big { font-size:30px; font-weight:700; letter-spacing:-.02em; margin:0 0 4px }
+.give-page .intro p { max-width:62ch }
+.receipt { background:var(--card); color:var(--ink); border:1px solid var(--line2); border-radius:0; padding:22px 20px 22px; margin:28px 0; max-width:620px }
+.receipt .shop { font-weight:700; font-size:18px; margin:0; text-align:center; letter-spacing:-.01em } .receipt .shopsub { color:var(--muted); font-size:13px; text-align:center; margin:2px 0 18px }
+.receipt fieldset { border:0; padding:0; margin:0 0 18px } .receipt legend { font-weight:600; font-size:15px; margin-bottom:10px }
+.tips { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px }
+.tip input, .freq input { position:absolute; opacity:0; width:1px; height:1px }
+.tip span.tipface { display:block; border:1px solid var(--line); border-radius:0; padding:10px 12px; cursor:pointer; height:100%; background:var(--raised) }
+.tip .money { display:block; font-weight:700; font-size:20px; font-variant-numeric:tabular-nums } .tip .what { display:block; font-size:14px; color:var(--muted); line-height:1.35 }
+.tip input:checked + .tipface, .freq input:checked + span { border-color:transparent; background:var(--gold); color:var(--on-gold) } .tip input:checked + .tipface .what { color:var(--on-gold) }
+.tip input:focus-visible + .tipface, .freq input:focus-visible + span { outline:2px solid var(--focus); outline-offset:2px }
+.freqs { display:flex; gap:8px; flex-wrap:wrap } .freq span { display:inline-block; border:1px solid var(--line); border-radius:0; padding:8px 14px; cursor:pointer; background:var(--raised); font-weight:600 }
+.custom { margin:-6px 0 18px } .custom label { font-weight:600; display:block; margin-bottom:6px } .custom input { font:inherit; font-size:18px; padding:8px 10px; border:1px solid var(--line); border-radius:0; width:160px; background:var(--bg); color:var(--ink) }
+.total { display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid var(--line2); padding-top:12px; margin:6px 0 16px } .total b { font-size:24px; font-variant-numeric:tabular-nums }
+.receipt .btn { width:100%; text-align:center; font-size:16px; padding:13px; cursor:pointer }
+.receipt .aside { color:var(--muted); font-size:13.5px; text-align:center; margin:10px 0 0 }
+.trap { position:absolute; left:-9999px }
+.flash { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--good); border-radius:0; padding:12px 16px; font-weight:600 }
+.goes { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; margin:14px 0 8px } .goes div { background:var(--card); border:1px solid var(--line2); border-radius:0; padding:14px 16px } .goes h3 { margin:0 0 4px; font-size:16px } .goes p { margin:0; color:var(--ink2); font-size:15px }
+.hostbar { background:var(--card); border-bottom:1px solid var(--line2); font-size:14.5px; line-height:1.5; color:var(--ink2) }
+.hostbar .in { max-width:1440px; margin:0 auto; padding:10px 24px; display:flex; gap:10px 18px; align-items:center; flex-wrap:wrap }
+.hostbar p { margin:0; flex:1 1 auto; min-width:0 } .hostbar p b { color:var(--ink) } .hostbar a { font-weight:600 }
+.hostbar .acts { display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+.hostbar .give { background:var(--gold); color:var(--on-gold); text-decoration:none; padding:7px 13px; border-radius:0; white-space:nowrap }
+.hostbar button { background:var(--pink2); border:0; color:var(--on-pink2); border-radius:0; font:inherit; font-weight:600; padding:6px 12px; cursor:pointer }
+.note { background:var(--card); border:1px solid var(--line2); border-left:3px solid var(--pink2); padding:14px 18px; border-radius:0; color:var(--ink2); font-size:15px }
+code { background:var(--raised); padding:2px 7px; border-radius:0; font-family:var(--mono); font-size:.86em }
+ol.steps { counter-reset:s; list-style:none; padding:0; max-width:680px } ol.steps li { counter-increment:s; position:relative; padding:10px 0 10px 48px; border-bottom:1px solid var(--line2) } ol.steps li::before { content:counter(s, decimal-leading-zero); position:absolute; left:0; top:9px; font-family:var(--mono); font-weight:600; color:var(--muted); font-size:18px }
+.hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden }
+article.letter { max-width:680px } article.letter p { line-height:1.75; font-size:17px; color:var(--ink2) } article.letter p b { color:var(--ink) } .sig { color:var(--ink); margin-top:26px }
+footer { border-top:1px solid var(--line2); color:var(--muted); font-size:13.5px; margin-top:20px }
+main { position:relative }
+.peek { position:absolute; top:-18px; right:0; width:250px; height:250px; z-index:-1; filter:drop-shadow(0 12px 30px rgba(0,0,0,.5)) }
+main:has(.peek) > :is(.eyebrow, h1, .lede):nth-child(-n+5), main:has(.peek) .gpage > div:last-child > :is(h1, dl.f:first-of-type) { margin-right:250px }
+@media (max-width:900px) { .peek { top:-14px; width:72px; height:72px; z-index:1 } main:has(.peek) > :is(.eyebrow, h1, .lede):nth-child(-n+5), main:has(.peek) .gpage > div:last-child > :is(h1, dl.f:first-of-type) { margin-right:0 } main:has(.peek) > .eyebrow:first-of-type, main:has(.peek) > h1:first-of-type { padding-right:76px } } footer .in { max-width:1440px; margin:0 auto; padding:22px 24px 30px; display:flex; gap:10px 18px; flex-wrap:wrap; justify-content:space-between; align-items:center } footer a { color:var(--muted); text-decoration:none } footer a:hover { color:var(--ink) }
+/* Icon-only links: each carries its name as a label. */
+.elsewhere-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 10px; margin: 18px 0 0; padding: 0; }
+.elsewhere-row a { display: grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 0; border: 1px solid currentColor; opacity: .6; }
+.elsewhere-row a:hover, .elsewhere-row a:focus-visible { opacity: 1; }
+.elsewhere-row svg { width: 18px; height: 18px; }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="brand" href="/"><img class="logo" src="/assets/mascot-128.png" alt="" width="38" height="38"><span>Decomp <b>Buddy</b></span></a><nav class="main" aria-label="Site"><a href="/" aria-current="page">All Games</a><a href="/new">New Games</a><a href="/waiting">Coming Soon</a><a href="/add-game">Add A Game</a><a href="/coverage">Game Stats</a><a href="/queue">Queue</a></nav><div class="acts"><a class="btn small" href="/get-decomp-buddy">Get The App</a><a class="btn gold small" href="/donate">Donate</a></div></div></header>
+<aside class="hostbar" id="hostbar" aria-label="Announcement"><div class="in">
+<p><b>We keep our own copy of every game.</b> When GitHub or another host removes a project, its download and source code stay here.</p>
+<div class="acts"><a href="/hosting">What's Changing</a><button type="button" aria-controls="hostbar">Hide</button></div>
+</div></aside>
+<script>(()=>{const b=document.getElementById("hostbar");try{if(localStorage.getItem("hostbar")==="hidden")b.hidden=true}catch{}b.querySelector("button").onclick=()=>{b.hidden=true;try{localStorage.setItem("hostbar","hidden")}catch{}}})()</script>
+<div class="field">
+<main id="main"><img class="peek" src="/assets/poses/01-coding.webp" srcset="/assets/poses/01-coding.webp 1x, /assets/poses/01-coding-2x.webp 2x" alt="Decomp Buddy's raccoon typing on a laptop" width="120" height="120" loading="lazy">
+<style>[hidden]{display:none!important}.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px;margin:16px 0 30px}@media(max-width:520px){.cat{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}.gcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);border-radius:0;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .12s}.gcard{transition:border-color .12s,transform .12s}.gcard:hover{border-color:var(--gold);transform:translateY(-3px)}@media(prefers-reduced-motion:reduce){.gcard:hover{transform:none}}.gcard img,.gcard .noart{width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:var(--raised);flex:none;border-bottom:1px solid var(--line2)}.gcard>span{padding:10px 12px 12px;display:block}.gcard b{font-weight:600;font-size:14.5px}.gcard .noart{display:flex;align-items:center;justify-content:center;color:#fff;font:700 22px/1 var(--mono);letter-spacing:.02em}.gcard>span{min-width:0;overflow-wrap:anywhere}.gcard b{display:block;line-height:1.25}.gcard small{color:var(--muted);display:block;font-size:12.5px;line-height:1.4}.chip{display:inline-block;font-size:11.5px;font-weight:700;background:var(--pink2);color:var(--on-pink2);border:0;border-radius:0;padding:2px 8px;margin:6px 4px 0 0}.chip.warn{background:transparent;border:1px solid var(--bad);color:var(--bad)}.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.filters input,.filters select{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:0;padding:9px 12px}.filters>*{max-width:100%}.filters input{flex:1 1 200px;min-width:0}#more{margin:0 auto 30px;display:block}h2.con{margin-top:36px}.gpage{display:grid;grid-template-columns:220px 1fr;gap:28px}@media(max-width:700px){.gpage{grid-template-columns:1fr}}.gpage img{width:100%;border-radius:0;border:1px solid var(--line2)}dl.f{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px}dl.f dt{font-weight:700}dl.f dd{margin:0;color:var(--ink2)}h2.safety{font-size:18px;margin:22px 0 8px}.credits{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.credits a{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border:1px solid var(--line);border-radius:0;font-size:14px;text-decoration:none;color:inherit;white-space:nowrap}.credits img{border-radius:50%;flex:none;width:28px;height:28px;object-fit:cover}.btn.pulse{outline:1px solid var(--line);outline-offset:3px;animation:pulse 1.2s ease-in-out 3}@keyframes pulse{50%{outline-offset:7px}}@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}.dls{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:8px}.dls li{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap}.dls span{color:var(--ink2);font-size:14px;overflow-wrap:anywhere;min-width:0}.dls .btn{padding:8px 14px}details.older summary{cursor:pointer;font-weight:700;margin:8px 0}.srcdl{margin:8px 0;font-weight:700}details.get{margin:0 0 14px}details.get>summary{list-style:none;cursor:pointer}details.get>summary::-webkit-details-marker{display:none}details.get>summary::after{content:" ▾"}details.get[open]>summary::after{content:" ▴"}.getmenu{display:grid;gap:12px;margin:12px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:0;background:var(--card);max-width:620px}.getmenu>div>a:first-child,.getmenu>details>summary{font-weight:700}.getmenu span{color:var(--ink2);font-size:14px}.getmenu details.older summary{margin:0}.getmenu details.older details.older{margin-top:10px}.getmenu .dls{margin:10px 0 0}.getmenu .note{margin:0}.plinks{margin:0 0 26px}</style>
+<div class="gback" aria-hidden="true" style="--cover:url(&quot;https://cdn2.steamgriddb.com/grid/dddf3c81432b66702eb9aa3404e99fc5.png&quot;)"></div><p class="eyebrow"><a href="/">Games</a> · <b>Xbox 360</b></p>
+<div class="gpage"><div><img src="https://cdn2.steamgriddb.com/grid/dddf3c81432b66702eb9aa3404e99fc5.png" alt="Ace Combat 6: Fires of Liberation (GracemeriaRecomp) artwork"></div><div>
+<h1 style="font-size:clamp(32px,5vw,52px)">Ace Combat 6: Fires of Liberation (GracemeriaRecomp)</h1>
+<dl class="f"><dt>Console</dt><dd>Xbox 360</dd><dt>Project</dt><dd>GracemeriaRecomp</dd><dt>Runs On</dt><dd>Linux · Windows</dd><dt>Version</dt><dd>v1.0.0, Nov 18, 2026</dd><dt>What It Adds</dt><dd>60 FPS - “| High frame rates | Menus, cutscenes and gameplay run at your display's refresh rate, or uncapped, instead of the console's 30 FPS.” · Widescreen - “| Display | Any resolution and aspect ratio (even in portrait), with the menus, cutscenes and gameplay widened.” · HD - “Render scale and FSR 3.1 upscaling.” · Mods - “| Mod support | Mods go in a mods folder next to the game”</dd></dl>
+<h2 class="safety">Made By</h2><ul class="credits"><li><a href="https://github.com/Dipshet" rel="noopener"><img src="https://avatars.githubusercontent.com/u/264011288?s=64" alt="" width="28" height="28" loading="lazy">Dipshet</a></li></ul>
+<h2 class="safety">Safety Report</h2><dl class="f"><dt>Malware Scan</dt><dd>Scanned with ClamAV 1.5.4 on Nov 18, 2026: no known malware in its 2 downloads. Decomp Buddy only installs those exact files - if the project swaps one, it waits for a new scan.</dd><dt>Uploaded By</dt><dd>The project's owner</dd><dt>License</dt><dd>GNU General Public License v3.0</dd><dt>Account</dt><dd>On GitHub since February 2026</dd></dl>
+<h2 class="safety">Install</h2><details class="get"><summary class="btn gold">Get Game</summary><div class="getmenu"><ul class="dls"><li><a class="btn gold" id="installBtn" href="decompbuddy://add?repo=Dipshet%2FGracemeriaRecomp">Decomp Buddy</a><span>Sets it up for you · needs the free app: <a href="/download">Get Decomp Buddy</a></span></li><li><a class="btn" href="https://files.decompbuddy.com/b8caa3178ae2932ea650a005fd909c1606cbdc27f745c9c0cd8272e3e561a6b4/GracemeriaRecomp-1.0.0-linux-x64.tar.gz" download>Linux</a><span>GracemeriaRecomp-1.0.0-linux-x64.tar.gz · 15 MB · v1.0.0</span></li><li><a class="btn" href="https://files.decompbuddy.com/1d218844d9320d9cc15041b67a089b70cef70c20793ed4fe4b918d6a7f4143eb/GracemeriaRecomp-1.0.0-windows-x64.zip" download>Windows PC</a><span>GracemeriaRecomp-1.0.0-windows-x64.zip · 15 MB · v1.0.0</span></li></ul><p class="note">Downloads come from Decomp Buddy's own copy - the same files the app installs, scanned for malware. Most games still need your own copy of the original game to play, and the app sets that up for you.</p></div></details>
+<p class="plinks"><a href="https://github.com/Dipshet/GracemeriaRecomp" rel="noopener">The Project</a></p>
+<p class="note" id="noApp" hidden role="status"><b>Nothing happened?</b> You need Decomp Buddy first. It's free: <a href="/download">Get Decomp Buddy</a>, open it once, then press Install again.</p>
+<script>(()=>{const b=document.getElementById("installBtn"),n=document.getElementById("noApp");let left=false;
+/* The app opening takes focus from the page; if it hasn't after a moment, offer the download. */
+b.addEventListener("click",()=>{left=false;const off=()=>{left=true};addEventListener("blur",off,{once:true});document.addEventListener("visibilitychange",off,{once:true});setTimeout(()=>{if(left)return;if(/iPhone|iPad/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))n.innerHTML="<b>On your iPhone?</b> Decomp Buddy runs on Mac, Windows, Linux and Steam Deck. Open this page on your computer to install it.";n.hidden=false},1600)});
+/* From a README's Install button (?install): point at the button. Browsers won't open an app without a click. */
+if(/[?&]install\b/.test(location.search)){b.closest("details").open=true;b.scrollIntoView({block:"center"});b.focus();b.classList.add("pulse")}})();</script>
+<p class="note">Decomp Buddy never hosts or downloads the original game. It sets up GracemeriaRecomp and tells you exactly which file of yours to drop in - then checks it's the right one. A ready-made plan is published for this one, so no AI key is needed. This is a community project: we check it, but we can't guarantee it.</p>
+<p class="note">Made this? <a href="/developers?repo=Dipshet%2FGracemeriaRecomp">Get a Listed On Decomp Buddy badge for your README</a>.</p>
+
+</div></div>
+</main>
+</div>
+<footer><div class="in"><span>Decomp Buddy. Free, no account, no ads.</span><span><a href="/get-decomp-buddy">Get Decomp Buddy</a> · <a href="/download">Download</a> · <a href="/donate">Donate</a> · <a href="https://github.com/TanookiStudios/decomp-buddy" rel="noopener">Star On GitHub</a> · <a href="/blog">Blog</a> · <a href="/developers">For Developers</a> · <a href="/media">For YouTubers</a> · <a href="/changelog">Changelog</a> · <a href="https://github.com/TanookiStudios/decomp-buddy">Source code (GPL)</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a></span></div></footer>
+</div>
+</body>
+</html>

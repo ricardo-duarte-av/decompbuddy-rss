@@ -1,0 +1,19 @@
+services:
+  decompbuddy-rss:
+    image: ghcr.io/ricardo-duarte-av/decompbuddy-rss:latest
+    # Uncomment to build locally instead of pulling the image from GHCR:
+    # build: .
+    container_name: decompbuddy-rss
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      POLL_INTERVAL: 1h        # how often to check decompbuddy.com/new
+      DETAIL_REFRESH: 24h      # how often to re-read each game page (versions change)
+      MAX_ITEMS: 500           # max items in the feed
+      FETCH_CONCURRENCY: 4     # parallel game-page requests
+    volumes:
+      - decompbuddy-rss-data:/data
+
+volumes:
+  decompbuddy-rss-data:
