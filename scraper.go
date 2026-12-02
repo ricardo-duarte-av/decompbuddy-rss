@@ -177,24 +177,44 @@ func ParseDetails(doc *goquery.Document) Details {
 		d.Cover, _ = doc.Find(`meta[property="og:image"]`).Attr("content")
 	}
 
+	d.RepoURL = findRepoURL(doc)
+	return d
+}
+
+// findRepoURL picks the project's source link. Current pages show it as a
+// "Source On GitHub" button (a.srclink) in the header; .plinks can then hold
+// unrelated links such as a Discord invite, so it is only a last resort.
+func findRepoURL(doc *goquery.Document) string {
+	if href, ok := doc.Find("main a.srclink").First().Attr("href"); ok && strings.HasPrefix(href, "http") {
+		return href
+	}
+	// The app install link: decompbuddy://add?repo=Owner%2FName
+	if href, ok := doc.Find(`a[href^="decompbuddy://add"]`).First().Attr("href"); ok {
+		if u, err := url.Parse(href); err == nil {
+			if repo := u.Query().Get("repo"); repo != "" {
+				return "https://github.com/" + repo
+			}
+		}
+	}
+	var first, gh string
 	doc.Find("main .plinks a").EachWithBreak(func(_ int, a *goquery.Selection) bool {
-		if href, ok := a.Attr("href"); ok && strings.HasPrefix(href, "http") {
-			d.RepoURL = href
+		href, ok := a.Attr("href")
+		if !ok || !strings.HasPrefix(href, "http") {
+			return true
+		}
+		if first == "" {
+			first = href
+		}
+		if strings.Contains(href, "://github.com/") {
+			gh = href
 			return false
 		}
 		return true
 	})
-	if d.RepoURL == "" {
-		// Fall back to the app install link: decompbuddy://add?repo=Owner%2FName
-		if href, ok := doc.Find(`a[href^="decompbuddy://add"]`).First().Attr("href"); ok {
-			if u, err := url.Parse(href); err == nil {
-				if repo := u.Query().Get("repo"); repo != "" {
-					d.RepoURL = "https://github.com/" + repo
-				}
-			}
-		}
+	if gh != "" {
+		return gh
 	}
-	return d
+	return first
 }
 
 func clean(s string) string {

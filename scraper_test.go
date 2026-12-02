@@ -77,3 +77,14 @@ func TestBuildFeed(t *testing.T) {
 		}
 	}
 }
+
+// Newer layout: the source is a "Source On GitHub" button and .plinks holds a Discord invite.
+func TestParseDetailsSrcLink(t *testing.T) {
+	d := ParseDetails(loadDoc(t, "testdata/game_srclink.html"))
+	if d.RepoURL != "https://github.com/jaenster/libd2" {
+		t.Errorf("RepoURL = %q", d.RepoURL)
+	}
+	if d.RecompName != "libd2" || d.System != "PC (Windows)" {
+		t.Errorf("details = %+v", d)
+	}
+}

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diablo II (libd2 engine library) PC Port - Play It On PC</title>
+<meta name="description" content="A fan-made pc port of Diablo II (libd2 engine library). Runs on macOS, Linux (ARM), Windows, Linux. Free - bring your own copy of the game and Decomp Buddy sets it up for you.">
+<link rel="canonical" href="https://decompbuddy.com/games/diablo-ii-libd2-engine-library-pc-windows">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="Decomp Buddy Blog" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="New Games In Decomp Buddy" href="/new-ports.xml">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta property="og:title" content="Diablo II (libd2 engine library) PC Port - Play It On PC"><meta property="og:description" content="A fan-made pc port of Diablo II (libd2 engine library). Runs on macOS, Linux (ARM), Windows, Linux. Free - bring your own copy of the game and Decomp Buddy sets it up for you."><meta property="og:image" content="https://cdn2.steamgriddb.com/grid/f1e513f02d2dbe70b939178cb7d4fbac.png"><meta property="og:type" content="website"><meta property="og:url" content="https://decompbuddy.com/games/diablo-ii-libd2-engine-library-pc-windows"><meta property="og:site_name" content="Decomp Buddy">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Diablo II (libd2 engine library) PC Port - Play It On PC"><meta name="twitter:description" content="A fan-made pc port of Diablo II (libd2 engine library). Runs on macOS, Linux (ARM), Windows, Linux. Free - bring your own copy of the game and Decomp Buddy sets it up for you."><meta name="twitter:image" content="https://cdn2.steamgriddb.com/grid/f1e513f02d2dbe70b939178cb7d4fbac.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Decomp Buddy","url":"https://decompbuddy.com/","logo":"https://decompbuddy.com/assets/icon.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Decomp Buddy","item":"https://decompbuddy.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://decompbuddy.com/"},{"@type":"ListItem","position":3,"name":"Diablo II (libd2 engine library)","item":"https://decompbuddy.com/games/diablo-ii-libd2-engine-library-pc-windows"}]}</script>
+<script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* The Tanooki look (16 Nov 2026, replacing the cartridge): near-black ground, panels a step up with a hairline edge,
+   system type, and color only where it means something. Tokens keep their old names so every page's styles follow. */
+:root { color-scheme:dark light; --bg:#0E0E10; --card:#1C1C1E; --raised:#2C2C2E; --ink:#EDEDED; --ink2:#C2C2C8; --muted:#8E8E93; --line:rgba(255,255,255,.13); --line2:rgba(255,255,255,.08); --gold:#FF6B9D; --on-gold:#0E0E10; --pink2:#FFB8CF; --on-pink2:#0E0E10; --good:#30D158; --ok:#30D158; --warn:#FFD60A; --bad:#FF453A; --focus:#7FB2E5;
+  --shell:var(--bg); --shell2:var(--raised); --window:var(--card); --windowfg:var(--ink); --field1:var(--bg); --field2:var(--bg); --pin:var(--gold);
+  --font:-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif; --mono:ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace }
+@media (prefers-color-scheme: light) { :root:not([data-theme=dark]) { --bg:#F5F5F7; --card:#FFFFFF; --raised:#EFEFF2; --ink:#15151A; --ink2:#3A3A42; --muted:#6B6B72; --line:rgba(0,0,0,.14); --line2:rgba(0,0,0,.08); --gold:#C2457A; --on-gold:#FFFFFF; --pink2:#F9D0DE; --on-pink2:#15151A; --good:#1B9E3E; --ok:#1B9E3E; --warn:#9A6A00; --bad:#C8372B; --focus:#1C64B5 } }
+:root[data-theme=light] { color-scheme:light; --bg:#F5F5F7; --card:#FFFFFF; --raised:#EFEFF2; --ink:#15151A; --ink2:#3A3A42; --muted:#6B6B72; --line:rgba(0,0,0,.14); --line2:rgba(0,0,0,.08); --gold:#C2457A; --on-gold:#FFFFFF; --pink2:#F9D0DE; --on-pink2:#15151A; --good:#1B9E3E; --ok:#1B9E3E; --warn:#9A6A00; --bad:#C8372B; --focus:#1C64B5 } :root[data-theme=dark] { color-scheme:dark }
+* { box-sizing:border-box } html { scroll-behavior:smooth; overflow-x:clip } @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto } * { transition:none !important; animation:none !important } }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--font); -webkit-font-smoothing:antialiased; min-height:100vh }
+a { color:inherit } :focus-visible { outline:2px solid var(--focus); outline-offset:2px; border-radius:0 }
+.mono { font-family:var(--mono) }
+/* Kirby AI: the question box. The mascot takes the right half; on a phone it sits small above the words. */
+#kirbyDlg { background:var(--card); color:inherit; border:1px solid var(--line2); padding:22px 24px; width:min(900px, calc(100vw - 32px)); max-height:calc(100vh - 40px) } #kirbyDlg::backdrop { background:rgba(0,0,0,.6) }
+#kirbyDlg[open] { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:center } #kirbyDlg .kmain { display:flex; flex-direction:column; gap:12px; min-width:0 } #kirbyDlg h2 { margin:0 0 2px; font-size:22px } #kirbyDlg .ksub { margin:0; color:var(--muted) } #kirbyDlg .knote { font-size:13px; color:var(--muted); margin:0 }
+#kirbyDlg .kpic { width:100%; height:auto; max-height:calc(100vh - 100px); object-fit:contain; filter:drop-shadow(0 12px 30px rgba(0,0,0,.5)) }
+@media (max-width:760px) { #kirbyDlg[open] { grid-template-columns:1fr } #kirbyDlg .kpic { order:-1; width:110px; justify-self:center } }
+#kirbyForm { display:flex; gap:8px } #kirbyForm input { flex:1; min-width:0; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line2); padding:9px 12px }
+.klog { overflow:auto; max-height:44vh; display:flex; flex-direction:column; gap:10px } .klog:empty { display:none } .klog .kq { align-self:flex-end; background:var(--raised); padding:8px 12px; max-width:85% }
+.klog .ka { background:var(--bg); border:1px solid var(--line2); padding:10px 12px; white-space:pre-wrap } .klog .kgames { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px }
+.skip { position:absolute; left:-9999px } .skip:focus { left:12px; top:12px; background:var(--card); padding:8px 12px; border-radius:0; z-index:9 }
+/* header: brand, the games menu, the two actions */
+header.top { position:sticky; top:0; z-index:6; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:2px solid var(--gold) }
+header.top .in { max-width:1440px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:10px 18px; flex-wrap:wrap }
+.brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:700; font-size:16px; letter-spacing:-.01em; white-space:nowrap }
+.brand .logo { width:38px; height:38px; object-fit:contain; flex:none } .brand b { color:var(--gold); font-weight:800 }
+nav.main { display:flex; gap:2px; align-items:center; min-width:0; overflow-x:auto; scrollbar-width:none } nav.main::-webkit-scrollbar { display:none }
+nav.main a { color:var(--muted); text-decoration:none; padding:7px 12px; border-radius:0; font-weight:600; font-size:14px; white-space:nowrap; border:1px solid transparent } nav.main a:hover { color:var(--ink); background:var(--card) } nav.main a[aria-current] { color:var(--ink); background:var(--card); border-color:var(--line2) }
+header.top .acts { margin-left:auto; display:flex; gap:8px; align-items:center }
+@media (max-width:760px) { header.top .in { padding:10px 16px } nav.main { order:3; width:100%; margin:0 -4px } header.top .acts .btn:not(.gold):not(#kirbyOpen) { display:none } }
+/* page column */
+.field { max-width:1120px; margin:0 auto; padding:28px 24px 40px } .field.wide { max-width:1440px } @media (max-width:640px) { .field { padding:20px 16px 32px } }
+main { padding:8px 0 40px; position:relative; z-index:0 }
+.gback { position:absolute; left:calc(50% - 50vw); right:calc(50% - 50vw); top:-36px; height:620px; z-index:-1; overflow:hidden; pointer-events:none; -webkit-mask-image:radial-gradient(ellipse 60% 100% at 40% 0, #000 25%, transparent 78%); mask-image:radial-gradient(ellipse 60% 100% at 40% 0, #000 25%, transparent 78%) } .gback::before { content:""; position:absolute; inset:-80px; background:var(--cover) center/cover; filter:blur(70px) saturate(1.4); opacity:.4 } .gback::after { content:""; position:absolute; inset:0; background:linear-gradient(to bottom, transparent 20%, var(--bg) 96%) } @media (prefers-color-scheme: light) { :root:not([data-theme=dark]) .gback::before { opacity:.3 } } :root[data-theme=light] .gback::before { opacity:.3 }
+h1 { font-size:clamp(32px, 5vw, 50px); line-height:1.04; margin:0 0 16px; letter-spacing:-.035em; font-weight:700 } h2 { font-size:clamp(22px, 2.6vw, 28px); margin:0 0 12px; letter-spacing:-.02em; font-weight:700; line-height:1.15 } h3 { font-size:17px; margin:0 0 6px; font-weight:600 }
+.eyebrow { font-size:12px; color:var(--muted); margin:0 0 10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em } .eyebrow b { color:var(--gold) }
+.lede { font-size:18px; line-height:1.5; color:var(--muted); max-width:660px; margin:0 0 26px }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--pink2); color:var(--on-pink2); text-decoration:none; font:600 14px/1 var(--font); padding:11px 16px; border-radius:0; border:1px solid transparent; cursor:pointer } .btn:hover { filter:brightness(1.05) } .btn:active { transform:translateY(.5px) }
+.btn.gold { background:var(--gold); border-color:transparent; color:var(--on-gold) } .btn.gold:hover { filter:brightness(1.06) } .btn.ghost { background:transparent; color:var(--ink); border-color:var(--pink2) } .btn.small { padding:8px 13px; font-size:13px }
+.btns { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 26px; align-items:center }
+.hero { padding:20px 0 24px } .hero .lede { max-width:760px } .hero .art { margin-top:10px }
+.shot { width:100%; height:auto; border-radius:0; border:1px solid var(--line); box-shadow:0 20px 50px rgba(0,0,0,.35); display:block; background:#161614 }
+/* small panels for steps and lists */
+.mini { background:var(--card); border:1px solid var(--line2); border-radius:0; padding:16px; display:flex; flex-direction:column } .mini .label { margin:0 0 10px; font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; display:flex; justify-content:space-between }
+.mini p { margin:0 0 12px; color:var(--ink2); font-size:15px; line-height:1.5 } .mini .ridges { display:none }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin:22px 0 } .grid .mini { min-height:180px }
+section.block { margin:56px 0 }
+.press-card { display:flex; flex-direction:column; gap:8px; max-width:640px; padding:22px 24px; border-radius:0; background:var(--card); text-decoration:none; border:1px solid var(--line2) } .press-card:hover { border-color:var(--line) }
+.press-logo { display:flex; align-items:center; gap:10px; font-weight:600; font-size:20px } .press-kind, .press-by { font-size:13px; color:var(--muted) } .press-title { font-size:19px; font-weight:500 } .press-go { font-weight:600; color:var(--gold) }
+.feature { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:34px; align-items:center; margin:52px 0 } .feature:nth-child(even) .txt { order:2 } @media (max-width:860px) { .feature { grid-template-columns:1fr } .feature:nth-child(even) .txt { order:0 } }
+.feature ul { padding-left:0; list-style:none; margin:14px 0 0 } .feature li { margin:6px 0; padding-left:20px; position:relative; color:var(--ink2) } .feature li::before { content:""; position:absolute; left:3px; top:.65em; width:6px; height:6px; border-radius:50%; background:var(--muted) }
+.cap { font-family:var(--mono); font-size:12px; color:var(--muted); margin:10px 0 0; letter-spacing:.03em }
+.dl { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; margin:24px 0 } .dl .mini .btn { margin:4px 0 4px } .dl .big { font-size:30px; font-weight:700; letter-spacing:-.02em; margin:0 0 4px }
+.give-page .intro p { max-width:62ch }
+.receipt { background:var(--card); color:var(--ink); border:1px solid var(--line2); border-radius:0; padding:22px 20px 22px; margin:28px 0; max-width:620px }
+.receipt .shop { font-weight:700; font-size:18px; margin:0; text-align:center; letter-spacing:-.01em } .receipt .shopsub { color:var(--muted); font-size:13px; text-align:center; margin:2px 0 18px }
+.receipt fieldset { border:0; padding:0; margin:0 0 18px } .receipt legend { font-weight:600; font-size:15px; margin-bottom:10px }
+.tips { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px }
+.tip input, .freq input { position:absolute; opacity:0; width:1px; height:1px }
+.tip span.tipface { display:block; border:1px solid var(--line); border-radius:0; padding:10px 12px; cursor:pointer; height:100%; background:var(--raised) }
+.tip .money { display:block; font-weight:700; font-size:20px; font-variant-numeric:tabular-nums } .tip .what { display:block; font-size:14px; color:var(--muted); line-height:1.35 }
+.tip input:checked + .tipface, .freq input:checked + span { border-color:transparent; background:var(--gold); color:var(--on-gold) } .tip input:checked + .tipface .what { color:var(--on-gold) }
+.tip input:focus-visible + .tipface, .freq input:focus-visible + span { outline:2px solid var(--focus); outline-offset:2px }
+.freqs { display:flex; gap:8px; flex-wrap:wrap } .freq span { display:inline-block; border:1px solid var(--line); border-radius:0; padding:8px 14px; cursor:pointer; background:var(--raised); font-weight:600 }
+.custom { margin:-6px 0 18px } .custom label { font-weight:600; display:block; margin-bottom:6px } .custom input { font:inherit; font-size:18px; padding:8px 10px; border:1px solid var(--line); border-radius:0; width:160px; background:var(--bg); color:var(--ink) }
+.total { display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid var(--line2); padding-top:12px; margin:6px 0 16px } .total b { font-size:24px; font-variant-numeric:tabular-nums }
+.receipt .btn { width:100%; text-align:center; font-size:16px; padding:13px; cursor:pointer }
+.receipt .aside { color:var(--muted); font-size:13.5px; text-align:center; margin:10px 0 0 }
+.trap { position:absolute; left:-9999px }
+.flash { background:var(--card); border:1px solid var(--line); border-left:3px solid var(--good); border-radius:0; padding:12px 16px; font-weight:600 }
+.goes { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; margin:14px 0 8px } .goes div { background:var(--card); border:1px solid var(--line2); border-radius:0; padding:14px 16px } .goes h3 { margin:0 0 4px; font-size:16px } .goes p { margin:0; color:var(--ink2); font-size:15px }
+.note { background:var(--card); border:1px solid var(--line2); border-left:3px solid var(--pink2); padding:14px 18px; border-radius:0; color:var(--ink2); font-size:15px }
+code { background:var(--raised); padding:2px 7px; border-radius:0; font-family:var(--mono); font-size:.86em }
+ol.steps { counter-reset:s; list-style:none; padding:0; max-width:680px } ol.steps li { counter-increment:s; position:relative; padding:10px 0 10px 48px; border-bottom:1px solid var(--line2) } ol.steps li::before { content:counter(s, decimal-leading-zero); position:absolute; left:0; top:9px; font-family:var(--mono); font-weight:600; color:var(--muted); font-size:18px }
+.hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden }
+article.letter { max-width:680px } article.letter p { line-height:1.75; font-size:17px; color:var(--ink2) } article.letter p b { color:var(--ink) } .sig { color:var(--ink); margin-top:26px }
+.fixit { margin:14px 0 } .fixform, .signform { display:grid; gap:12px; max-width:620px; margin:12px 0 } .fixform label, .signform label { display:grid; gap:6px; font-weight:700 } .fixform select, .fixform textarea, .signform input { font:inherit; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:0; padding:9px 12px } .fixout, .signout { min-height:1.4em; font-weight:600 }
+.themebtn { font:inherit; font-size:13.5px; color:inherit; background:none; border:1px solid var(--line); padding:4px 10px; cursor:pointer } .themebtn:focus-visible { outline:3px solid var(--focus); outline-offset:2px }
+footer { border-top:1px solid var(--line2); color:var(--muted); font-size:13.5px; margin-top:20px }
+main { position:relative }
+.peek { position:absolute; top:-18px; right:0; width:250px; height:250px; z-index:-1; filter:drop-shadow(0 12px 30px rgba(0,0,0,.5)) }
+@media (max-width:900px) { main:has(.peek) > article.letter > .eyebrow:first-child { margin-right:84px !important } }
+main:has(.peek) > :is(.eyebrow, h1, .lede):nth-child(-n+5), main:has(.peek) .gpage > div:last-child > :is(h1, .ghead, ul.gstats, dl.f:first-of-type), main:has(.peek) > article.letter > :is(.eyebrow, h1, p):nth-child(-n+4) { margin-right:250px }
+@media (max-width:900px) { .peek { top:-14px; width:72px; height:72px; z-index:1 } main:has(.peek) > article.letter > :is(.eyebrow, h1, p):nth-child(-n+4), main:has(.peek) > :is(.eyebrow, h1, .lede):nth-child(-n+5), main:has(.peek) .gpage > div:last-child > :is(h1, .ghead, ul.gstats, dl.f:first-of-type) { margin-right:0 } main:has(.peek) > .eyebrow:first-of-type, main:has(.peek) > h1:first-of-type { padding-right:76px } } footer .in { max-width:1440px; margin:0 auto; padding:22px 24px 30px; display:flex; gap:10px 18px; flex-wrap:wrap; justify-content:space-between; align-items:center } footer a { color:var(--muted); text-decoration:none } footer a:hover { color:var(--ink) }
+/* Icon-only links: each carries its name as a label. */
+.elsewhere-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 10px; margin: 18px 0 0; padding: 0; }
+.elsewhere-row a { display: grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 0; border: 1px solid currentColor; opacity: .6; }
+.elsewhere-row a:hover, .elsewhere-row a:focus-visible { opacity: 1; }
+.elsewhere-row svg { width: 18px; height: 18px; }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="brand" href="/"><img class="logo" src="/assets/mascot-128.png" alt="" width="38" height="38"><span>Decomp <b>Buddy</b></span></a><nav class="main" aria-label="Site"><a href="/" aria-current="page">All Games</a><a href="/new">New Games</a><a href="/waiting">Coming Soon</a><a href="/add-game">Add A Game</a><a href="/coverage">Game Stats</a><a href="/taken-down">Taken Down</a><a href="/queue">Queue</a></nav><div class="acts"><button class="btn small" type="button" id="kirbyOpen">Ask Kirby</button><a class="btn small" href="/get-decomp-buddy">Get The App</a><a class="btn gold small" href="/donate">Donate</a></div></div></header>
+<div class="field">
+<main id="main"><img class="peek" src="/assets/poses/01-coding.webp" srcset="/assets/poses/01-coding.webp 1x, /assets/poses/01-coding-2x.webp 2x" alt="Decomp Buddy's raccoon typing on a laptop" width="120" height="120" loading="lazy">
+<style>[hidden]{display:none!important}.getrow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}.getrow .btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;text-align:center}.getrow .btn small{display:block;font-size:11px;opacity:.75;font-weight:400}.hir{overflow-wrap:anywhere}.wprog{display:block;margin-top:6px}.wbar{display:block;height:6px;background:var(--raised);border:1px solid var(--line2)}.wbar i{display:block;height:100%;background:var(--good)}.gbadges{margin:0 0 12px;display:flex;gap:6px;flex-wrap:wrap}.gbadges .chip{text-decoration:none;margin:0}.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px;margin:16px 0 30px}@media(max-width:520px){.cat{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}.gcard{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line2);border-radius:0;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .12s}.gcard{transition:border-color .12s,transform .12s}.gcard:hover{border-color:var(--gold);transform:translateY(-3px)}@media(prefers-reduced-motion:reduce){.gcard:hover{transform:none}}.gcard img,.gcard .noart{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:var(--raised);flex:none;border-bottom:1px solid var(--line2)}.gcard>span{padding:10px 12px 12px;display:block}.gcard b{font-weight:600;font-size:14.5px}.gcard .noart{display:flex;align-items:center;justify-content:center;color:#fff;font:700 22px/1 var(--mono);letter-spacing:.02em}.gcard>span{min-width:0;overflow-wrap:anywhere}.gcard b{display:block;line-height:1.25}.gcard small{color:var(--muted);display:block;font-size:12.5px;line-height:1.4}.chip{display:inline-block;font-size:11.5px;font-weight:700;background:var(--pink2);color:var(--on-pink2);border:0;border-radius:0;padding:2px 8px;margin:6px 4px 0 0}.chip.warn{background:transparent;border:1px solid var(--bad);color:var(--bad)}.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}.filters input,.filters select{font:inherit;font-size:14px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:0;padding:9px 12px}.filters>*{max-width:100%}.filters input{flex:1 1 200px;min-width:0}#more{margin:0 auto 30px;display:block}h2.con{margin-top:36px}.gpage{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px}@media(max-width:700px){.gpage{grid-template-columns:minmax(0,1fr)}}.gpage img{width:100%;border-radius:0;border:1px solid var(--line2)}dl.f{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px}dl.f dt{font-weight:700}.gstats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:14px 0 18px}.gstats li{background:var(--card);border:1px solid var(--line2);padding:10px 12px;display:flex;flex-direction:column;gap:2px}.gstats li>span:first-child{font-size:12.5px;color:var(--muted)}.gstats b{font-size:17px}.gstats .chip{align-self:flex-start;margin:4px 0 0}.hir{background:var(--card);border:1px solid var(--line2);padding:16px 18px;margin:0 0 18px;display:flex;flex-direction:column;gap:10px}.hir h2{margin:0;font-size:20px}.hir .rtop{display:flex;justify-content:space-between;align-items:baseline}.hir small{color:var(--muted)}.hir .rbig{margin:0}.hir .rbig b{font-size:32px;letter-spacing:-.02em}.rbig .runs,.rdot.runs,.rbar .runs{color:var(--ok)}.rbig .issues,.rdot.issues,.rbar .issues{color:var(--warn)}.rbig .no,.rdot.no,.rbar .no{color:var(--bad)}.rbar{display:flex;gap:2px;height:8px;overflow:hidden}.rbar span{background:currentColor}.rdot{display:inline-block;width:9px;height:9px;background:currentColor;margin-right:7px}.rcounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rcounts div{border:1px solid var(--line2);padding:7px 10px;font-size:14px}.rcounts b{float:right}@media(max-width:520px){.rcounts{grid-template-columns:1fr}}.rlist{list-style:none;margin:0;padding:0}.rlist li{border-top:1px solid var(--line2);padding:9px 0}.rlist .rhead{display:flex;align-items:center;gap:6px}.rlist .rhead small{margin-left:auto}.rlist p{margin:4px 0 0}.hir details summary{cursor:pointer;display:block;text-align:center}.hir .note{margin:0}.hir .lab{margin:0;font-weight:700}.hir .steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:5px}.hir .chip{margin:0}dl.f+.hir{margin-top:18px}dl.f dd{margin:0;color:var(--ink2);overflow-wrap:anywhere}h2.safety{font-size:18px;margin:22px 0 8px}.credits{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.credits a{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border:1px solid var(--line);border-radius:0;font-size:14px;text-decoration:none;color:inherit;white-space:nowrap}.credits img{border-radius:50%;flex:none;width:28px;height:28px;object-fit:cover}.btn.pulse{outline:1px solid var(--line);outline-offset:3px;animation:pulse 1.2s ease-in-out 3}@keyframes pulse{50%{outline-offset:7px}}@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}.dls{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:8px}.dls li{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap}.dls span{color:var(--ink2);font-size:14px;overflow-wrap:anywhere;min-width:0}.dls .btn{padding:8px 14px}details.older summary{cursor:pointer;font-weight:700;margin:8px 0}.srcdl{margin:8px 0;font-weight:700}details.get{margin:0 0 14px}details.get>summary{list-style:none;cursor:pointer}details.get>summary::-webkit-details-marker{display:none}details.get>summary::after{content:" ▾"}details.get[open]>summary::after{content:" ▴"}.getmenu{display:grid;gap:12px;margin:12px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:0;background:var(--card);max-width:620px}.getmenu>div>a:first-child,.getmenu>details>summary{font-weight:700}.getmenu span{color:var(--ink2);font-size:14px}.getmenu details.older summary{margin:0}.getmenu details.older details.older{margin-top:10px}.getmenu .dls{margin:10px 0 0}.getmenu .note{margin:0}.plinks{margin:0 0 26px}.ghead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px 18px}@media(max-width:700px){.ghead{grid-template-columns:minmax(0,1fr)}.srclink{justify-self:start}}.ghead h1{margin-bottom:0;min-width:0;overflow-wrap:anywhere}.srclink{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:8px;padding:9px 14px}.srclink small{font:500 12px/1.3 var(--mono);opacity:.8;overflow-wrap:anywhere}.scans{display:grid;gap:12px;margin:10px 0}.scanc{background:var(--card);border:1px solid var(--line2);padding:14px 16px;min-width:0}.scanc h3{margin:0 0 4px;font-size:17px}.sres{margin:0 0 10px;font-weight:700}.sres.ok{color:var(--ok)}.sres.hand{color:var(--warn)}.sres.wait{color:var(--muted)}.scanc dl.f{grid-template-columns:max-content minmax(0,1fr)}.scanc dd{overflow-wrap:anywhere;min-width:0}.scanc code{font:500 12.5px/1.5 var(--mono);word-break:break-all}.slinks{margin:10px 0 0}.scanc details{margin:10px 0 0}.scanc summary{cursor:pointer;font-weight:700}.scanc pre{margin:8px 0 0;padding:10px 12px;background:var(--raised);border:1px solid var(--line2);font:500 12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}@media(max-width:520px){.scanc dl.f{grid-template-columns:minmax(0,1fr)}.scanc dl.f dd{margin-bottom:6px}}.vplay{position:relative;display:block;width:100%;max-width:640px;aspect-ratio:16/9;padding:0;border:1px solid var(--line2);background:var(--card);overflow:hidden;cursor:pointer;color:var(--ink);font:600 18px/1.2 var(--font)}.vplay img{width:100%;height:100%;object-fit:cover;opacity:.5}.vplay span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px}.vplay b{font-size:36px}.vplay:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.vframe{display:block;width:100%;max-width:640px;aspect-ratio:16/9;border:0}
+.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin:0 0 20px}.shots .shot{flex:none;padding:0;border:1px solid var(--line2);background:none;cursor:zoom-in}.shots img{height:140px;width:auto;min-width:100px;display:block;object-fit:cover}.shots .shot:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#lb{max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);padding:12px;border:1px solid var(--line2);background:var(--card);color:var(--ink)}#lb::backdrop{background:rgba(0,0,0,.7)}#lb img{display:block;max-width:calc(100vw - 60px);max-height:calc(100vh - 110px);margin:0 auto}.lbbar{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px}.lbbar button{font:600 15px/1 var(--font);padding:9px 14px;background:var(--pink2);color:var(--on-pink2);border:0;cursor:pointer}
+.gpage>div{min-width:0}.ports{overflow-x:auto;margin:0 0 24px}.ports table{border-collapse:collapse;min-width:100%;font-size:14px}.ports th,.ports td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line2)}.ports thead th{color:var(--muted);white-space:nowrap}.ports tr[aria-current]{background:var(--card)}
+.daily{display:grid;grid-template-columns:160px 1fr;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line2);padding:18px;margin:0 0 34px}.daily img{width:160px;height:160px;object-fit:contain}.daily h2{margin:0 0 8px}.daily q{display:block;color:var(--ink2);margin:0 0 6px}@media(max-width:640px){.daily{grid-template-columns:1fr}.daily img{width:120px;height:120px}}</style>
+<div class="gback" aria-hidden="true" style="--cover:url(&quot;https://cdn2.steamgriddb.com/grid/f1e513f02d2dbe70b939178cb7d4fbac.png&quot;)"></div><p class="eyebrow"><a href="/">Games</a> · <b>PC (Windows)</b></p>
+<div class="gpage"><div><img src="https://cdn2.steamgriddb.com/grid/f1e513f02d2dbe70b939178cb7d4fbac.png" alt="Diablo II (libd2 engine library) artwork"></div><div>
+<div class="ghead"><h1 style="font-size:clamp(32px,5vw,52px)">Diablo II (libd2 engine library)</h1><a class="btn srclink" href="https://github.com/jaenster/libd2" rel="noopener">Source On GitHub<small>jaenster/libd2</small></a></div>
+
+<ul class="gstats"><li><span>Released</span><b>Aug 22, 2026</b></li><li><span>Version</span><b>v0.6.5</b></li></ul>
+<div class="getrow" aria-label="Get Diablo II (libd2 engine library)"><a class="btn gold" id="installTop" href="decompbuddy://add?repo=jaenster%2Flibd2">Get It With Decomp Buddy</a></div><p class="note" id="noAppTop" hidden role="status"><b>Nothing happened?</b> You need Decomp Buddy first. It's free: <a href="/download">Get Decomp Buddy</a>, open it once, then press the button again.</p>
+<section class="hir" aria-labelledby="hirh"><div class="rtop"><h2 id="hirh">How It Runs</h2></div>
+
+<div class="rbar" role="img" aria-label="Early days: not enough reports for a score yet"><span class="runs" style="flex:1"></span><span class="issues" style="flex:1"></span><span class="no" style="flex:1"></span></div>
+<div class="rcounts"><div><span class="rdot runs" aria-hidden="true"></span>Plays Great</div><div><span class="rdot issues" aria-hidden="true"></span>Has Problems</div><div><span class="rdot no" aria-hidden="true"></span>Won't Run</div></div>
+
+<p class="note">Played it? The app asks how a game ran when you close it, and your report shows here.</p></section>
+<dl class="f"><dt>Console</dt><dd>PC (Windows)</dd><dt>Project</dt><dd>libd2</dd><dt>Runs On</dt><dd>macOS · Linux (ARM) · Windows · Linux</dd><dt>Version</dt><dd>v0.6.5, Aug 22, 2026</dd><dt>AI Use</dt><dd>AI-Assistance Not Known</dd></dl>
+
+
+
+<h2 class="safety">Made By</h2><ul class="credits"><li><a href="https://github.com/jaenster" rel="noopener"><img src="https://avatars.githubusercontent.com/u/31186222?s=64" alt="" width="28" height="28" loading="lazy">jaenster</a></li></ul>
+<h2 class="safety">Safety Report</h2><dl class="f"><dt>License</dt><dd>Not stated by the project</dd><dt>Account</dt><dd>On GitHub since August 2017</dd></dl>
+
+<h2 class="safety">Install</h2><details class="get"><summary class="btn gold">Get Game</summary><div class="getmenu"><ul class="dls"><li><a class="btn gold" id="installBtn" href="decompbuddy://add?repo=jaenster%2Flibd2">Decomp Buddy</a><span>Sets it up for you · needs the free app: <a href="/download">Get Decomp Buddy</a></span></li></ul></div></details>
+<p class="plinks"><a href="https://discord.gg/MHK2Dg9" rel="noopener">Community On Discord</a></p>
+<p class="note" id="noApp" hidden role="status"><b>Nothing happened?</b> You need Decomp Buddy first. It's free: <a href="/download">Get Decomp Buddy</a>, open it once, then press Install again.</p>
+<script>(()=>{const b=document.getElementById("installBtn");let left=false;
+/* The app opening takes focus from the page; if it hasn't after a moment, offer the download. Both Decomp Buddy buttons
+   (the one under the title and the one in Install) say so next to themselves. */
+for(const [btn,n] of [["installBtn","noApp"],["installTop","noAppTop"]].map(([x,y])=>[document.getElementById(x),document.getElementById(y)]).filter(([x,y])=>x&&y))btn.addEventListener("click",()=>{left=false;const off=()=>{left=true};addEventListener("blur",off,{once:true});document.addEventListener("visibilitychange",off,{once:true});setTimeout(()=>{if(left)return;if(/iPhone|iPad/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))n.innerHTML="<b>On your iPhone?</b> Decomp Buddy runs on Mac, Windows, Linux and Steam Deck. Open this page on your computer to install it.";n.hidden=false},1600)});
+/* From a README's Install button (?install): point at the button. Browsers won't open an app without a click. */
+if(/[?&]install\b/.test(location.search)){b.closest("details").open=true;b.scrollIntoView({block:"center"});b.focus();b.classList.add("pulse")}})();</script>
+<p class="note">Decomp Buddy never hosts or downloads the original game. It sets up libd2 and tells you exactly which file of yours to drop in - then checks it's the right one. A ready-made plan is published for this one, so no AI key is needed. This is a community project: we check it, but we can't guarantee it.</p>
+<p class="note">Made this? <a href="/developers?repo=jaenster%2Flibd2">Get a Listed On Decomp Buddy badge for your README</a>.</p>
+<details class="fixit"><summary class="btn small">Something Wrong Here?</summary>
+<form class="fixform" data-fix action="https://tanookistudios.com/api/decomp-fix" method="post"><input type="hidden" name="repo" value="https://github.com/jaenster/libd2">
+<p>Made this, or know it well? Tell us what's wrong and quote the sentence in the project's own README that shows the right answer. We check every fix by hand, and the page changes only if that sentence really is in the README.</p>
+<label>What's Wrong <select name="field" required><option value="completeness">How Complete It Is</option><option value="steam_deck">Steam Deck</option><option value="feature:fps60">Has 60 FPS</option><option value="feature:widescreen">Has Widescreen</option><option value="feature:hd">Has HD</option><option value="feature:raytracing">Has Ray Tracing</option><option value="feature:mods">Has Mods</option><option value="feature:online">Has Online Play</option><option value="feature:coop">Has Local Multiplayer</option><option value="feature:lightgun">Has Light Gun</option><option value="feature:randomizer">Has Randomizer</option></select></label>
+<label>The Right Answer <select name="value" required></select></label>
+<label>The Sentence From The README <textarea name="quote" required minlength="8" maxlength="400" rows="3" placeholder="Copy it exactly, for example: The whole game is playable from start to finish."></textarea></label>
+<div><button class="btn" type="submit">Send The Fix</button></div><p class="fixout" role="status" aria-live="polite"></p></form></details>
+<script src="/fix-listing.js" defer></script>
+
+<h2>More Like This</h2><div class="cat"><a class="gcard" href="/games/dune-2000-pc-windows" data-o="linux windows mac linuxarm deck" data-t="dune 2000 openra" data-c="PC (Windows)" data-p="0" data-f="mods" data-gn="strategy" data-s="17880" data-d="4331156" data-n="2026-10-05" data-u="2026-02-22" data-e><img src="https://cdn2.steamgriddb.com/grid/494b91746c68f85422da0cd89689febc.png" alt="Dune 2000 artwork" loading="lazy" width="256" height="256"><span><b>Dune 2000</b><small>PC (Windows) · Linux · Windows · macOS · Linux (ARM)</small><span class="chip">Pre-release</span><span class="chip ok">Mods</span></span></a><a class="gcard" href="/games/rollercoaster-tycoon-2-pc-windows" data-o="windows mac android linux deck" data-t="rollercoaster tycoon 2 openrct2" data-c="PC (Windows)" data-p="0" data-f="" data-gn="simulation" data-s="16635" data-d="3477053" data-n="2026-10-05" data-u="2026-09-06" data-e><img src="https://cdn2.steamgriddb.com/grid/17db034763c44c6c6ae0fbd504dbc96e.png" alt="RollerCoaster Tycoon 2 artwork" loading="lazy" width="256" height="256"><span><b>RollerCoaster Tycoon 2</b><small>PC (Windows) · Windows · macOS · Android · Linux</small></span></a><a class="gcard" href="/games/the-elder-scrolls-iii-morrowind-openmw-pc-windows" data-o="linux mac windows deck" data-t="the elder scrolls 3 morrowind openmw openmw" data-c="PC (Windows)" data-p="0" data-f="mods" data-gn="roleplaying" data-s="6802" data-d="1379421" data-n="2026-10-13" data-u="2026-06-19"><img src="https://cdn2.steamgriddb.com/grid/1ac14644c9b40ddeb100f417af0e608b.png" alt="The Elder Scrolls III: Morrowind (OpenMW) artwork" loading="lazy" width="256" height="256"><span><b>The Elder Scrolls III: Morrowind (OpenMW)</b><small>PC (Windows) · Linux · macOS · Windows</small><span class="chip ok">Mods</span></span></a><a class="gcard" href="/games/ace-of-spades-openspades-client-pc-windows" data-o="windows" data-t="ace of spades openspades client openspades" data-c="PC (Windows)" data-p="0" data-f="" data-gn="shooter" data-s="1255" data-d="906612" data-n="2026-10-13" data-u="2019-01-04" data-e><img src="https://openspadesmedia.yvt.jp/brand/OpenSpadesBanner.jpg" alt="Ace of Spades (OpenSpades client) artwork" loading="lazy" width="256" height="256"><span><b>Ace of Spades (OpenSpades client)</b><small>PC (Windows) · Windows</small></span></a><a class="gcard" href="/games/assaultcube-pc-windows" data-o="windows mac" data-t="assaultcube ac" data-c="PC (Windows)" data-p="0" data-f="" data-gn="shooter" data-s="1104" data-d="892103" data-n="2026-11-17" data-u="2022-03-25" data-e><img src="https://cdn2.steamgriddb.com/grid/183a0f30268fa6fda7b3609f8bcf0f44.png" alt="AssaultCube artwork" loading="lazy" width="256" height="256"><span><b>AssaultCube</b><small>PC (Windows) · Windows · macOS</small></span></a><a class="gcard" href="/games/sid-meier-s-civilization-v-unciv-pc-windows" data-o="linux windows android deck" data-t="sid meier s civilization v unciv unciv" data-c="PC (Windows)" data-p="0" data-f="" data-gn="strategy" data-s="11687" data-d="845665" data-n="2026-10-19" data-u="2026-10-18" data-e><img src="https://cdn2.steamgriddb.com/grid/4c8cb9b614bd99032d01aa6d93f174a0.png" alt="Sid Meier's Civilization V (Unciv) artwork" loading="lazy" width="256" height="256"><span><b>Sid Meier's Civilization V (Unciv)</b><small>PC (Windows) · Linux · Windows · Android</small></span></a></div>
+</div></div>
+</main>
+</div>
+<footer><div class="in"><span>Decomp Buddy. Free, no account, no ads.</span><span><a href="/get-decomp-buddy">Get Decomp Buddy</a> · <a href="/download">Download</a> · <a href="/donate">Donate</a> · <a href="/money">Where The Money Goes</a> · <a href="https://github.com/TanookiStudios/decomp-buddy" rel="noopener">Star On GitHub</a> · <a href="/blog">Blog</a> · <a href="/decomp-of-the-month">Decomp Of The Month</a> · <a href="/online">Online Play</a> · <a href="/made-by">Made By</a> · <a href="/timeline">Timeline</a> · <a href="/status">Status</a> · <a href="/addons">Add-Ons</a> · <a href="/weekly-email">Weekly Email</a> · <a href="/feeds">Feeds</a> · <a href="/translate">Help Translate</a> · <a href="/developers">For Developers</a> · <a href="/media">For YouTubers</a> · <a href="/changelog">Changelog</a> · <a href="/safety">How We Keep Downloads Safe</a> · <a href="https://github.com/TanookiStudios/decomp-buddy">Source code (GPL)</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy</a></span><button type="button" class="themebtn" id="themeBtn" aria-label="Color theme: Automatic">Theme: Automatic</button></div></footer>
+<script>(()=>{const b=document.getElementById("themeBtn"),R=document.documentElement,L={auto:"Automatic",light:"Light",dark:"Dark"},N={auto:"light",light:"dark",dark:"auto"};
+let t=R.dataset.theme||"auto";const show=()=>{b.textContent="Theme: "+L[t];b.setAttribute("aria-label","Color theme: "+L[t]+". Press to change.")};show();
+b.addEventListener("click",()=>{t=N[t];if(t==="auto")delete R.dataset.theme;else R.dataset.theme=t;try{t==="auto"?localStorage.removeItem("theme"):localStorage.setItem("theme",t)}catch(e){}show()})})();</script>
+</div>
+<dialog id="kirbyDlg" aria-labelledby="kirbyTitle"><div class="kmain"><div><h2 id="kirbyTitle">Kirby AI</h2><p class="ksub">Ask about any game here: what to play, what it needs, how to set it up.</p></div>
+<div id="kirbyLog" class="klog" role="log" aria-live="polite"></div>
+<form id="kirbyForm"><label for="kirbyQ" class="skip">Your question</label><input id="kirbyQ" type="text" maxlength="500" placeholder="Something like Zelda that runs on a Steam Deck?" autocomplete="off"><button class="btn gold small" type="submit" id="kirbySend">Ask</button></form>
+<p class="knote">Kirby is an AI and can get things wrong. Your question goes to our server and to Anthropic's Claude to be answered; we don't keep it. <a href="/privacy">Privacy</a></p>
+<div><button class="btn small" type="button" id="kirbyClose">Close</button></div></div>
+<img class="kpic" src="/assets/kirby-clipboard.webp" alt="Decomp Buddy's raccoon mascot, taking notes on a clipboard" width="687" height="760"></dialog>
+<script>(()=>{// Kirby AI: the part that runs where the asker is. The model (on the site, functions/api/decomp-ask.js) says what to
+// look up; this looks it up in the catalog the app or the web page already holds, and carries the conversation
+// back and forth until there's an answer. The website's build inlines this same file.
+
+// One catalog game, small: what a search needs and what the model is told. Takes the app's entry or the public
+// catalog's (they spell a few things differently).
+const OS = { Windows: "windows", macOS: "mac", Linux: "linux", Android: "android" };
+function compactGame(g) {
+  const f = g.facts || {}, deck = f.steamDeck ?? f.steam_deck, os = [...new Set((g.platforms || []).map((p) => OS[p]).filter(Boolean))];
+  if (["verified", "works"].includes(deck) || os.includes("linux")) os.push("deck");
+  return { id: String(g.id), title: g.title, console: g.console, project: g.project || "", aka: g.aka || [], os, features: Object.keys(f.features || {}).filter((k) => f.features[k]),
+    playable: ["playable", "mostly"].includes(f.completeness), complete: f.completeness || "unknown", easy: !!g.easySetup, downloads: g.downloads || 0, stars: g.stars || 0,
+    added: g.listedAt || String(g.firstSeen || "").slice(0, 10), version: g.version || "", slug: g.slug || "" };
+}
+const words = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+// search_games: every word must be in the title, project or another name; a title that starts with the words comes first.
+function searchGames(games, input = {}) {
+  const q = words(input.text), con = words(input.console).join(" "), feats = Array.isArray(input.features) ? input.features : [];
+  const hit = games.filter((g) => {
+    const hay = ` ${words(`${g.title} ${g.project} ${g.aka.join(" ")}`).join(" ")} `;
+    return q.every((w) => hay.includes(` ${w}`)) && (!con || words(g.console).join(" ").includes(con)) && (!input.runs_on || g.os.includes(input.runs_on))
+      && feats.every((f) => g.features.includes(f)) && (!input.playable_only || g.playable) && (!input.easy_setup || g.easy);
+  });
+  const lead = (g) => (q.length && words(g.title).join(" ").startsWith(q.join(" ")) ? 0 : 1);
+  hit.sort((a, b) => lead(a) - lead(b) || (input.sort === "newest" ? b.added.localeCompare(a.added) : b.downloads - a.downloads || b.stars - a.stars));
+  const limit = Math.min(12, Math.max(1, Number(input.limit) || 8));
+  return { found: hit.length, games: hit.slice(0, limit).map((g) => ({ id: g.id, title: g.title, console: g.console, project: g.project, runs_on: g.os, complete: g.complete, adds: g.features, easy_setup: g.easy, downloads: g.downloads, added: g.added })) };
+}
+
+// The games an answer names, for the buttons under it. Several ports can share a title: then the one whose project
+// the answer also names, or else the first found (the most popular).
+function named(found, text) {
+  const by = new Map(); for (const g of found) if (text.includes(g.title)) by.set(g.title, [...(by.get(g.title) || []), g]);
+  return [...by.values()].flatMap((same) => { const said = same.filter((g) => g.project && text.includes(g.project)); return said.length ? said : same.slice(0, 1); });
+}
+
+const KIRBY_SAYS = { too_many: "That's a lot of questions for one hour. Give me a little while and ask again.", day_full: "I've answered all I can today. Come back tomorrow!",
+  not_configured: "Kirby AI isn't switched on yet.", busy: "I'm swamped right now. Try again in a minute.", bad_question: "That one's too long for me. Can you ask it in a sentence or two?" };
+// One question, start to finish. history = the conversation so far (kept by the caller, sent back whole each time).
+// post(messages) -> the site's answer; lookUp(name, input) -> what a tool found. Returns { text, history, games }.
+async function askKirby({ question, history = [], post, lookUp, steps = 5 }) {
+  const messages = [...history, { role: "user", content: String(question).trim().slice(0, 500) }], games = new Map();
+  for (let i = 0; i < steps; i++) {
+    const r = await post(messages);
+    if (!r?.ok) return { text: KIRBY_SAYS[r?.error] || "Something went wrong on my end. Try again in a moment.", history, games: [], failed: r?.error || "no_answer" };
+    if (r.done || !r.tools?.length) {
+      // Only the words go into what's kept: the look-ups have done their job, and the conversation stays small.
+      const text = r.text || "I couldn't come up with an answer for that one.";
+      return { text, history: [...history, messages[history.length], { role: "assistant", content: [{ type: "text", text }] }].slice(-12), games: named([...games.values()], text) };
+    }
+    const results = [];
+    for (const t of r.tools) {
+      let out; try { out = await lookUp(t.name, t.input || {}); } catch { out = { error: "That look-up failed." }; }
+      for (const g of out?.games || []) games.set(g.id, g);
+      results.push({ type: "tool_result", tool_use_id: t.id, content: JSON.stringify(out ?? null).slice(0, 6000) });
+    }
+    messages.push({ role: "assistant", content: r.content }, { role: "user", content: results });
+  }
+  return { text: "I looked around for a while and didn't get to an answer. Try asking it a simpler way.", history, games: [], failed: "too_many_steps" };
+}
+
+const $=(i)=>document.getElementById(i),dlg=$("kirbyDlg"),log=$("kirbyLog");let list=null,history=[],busy=false;
+const esc=(s)=>String(s).replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const load=()=>list||(list=fetch("/ask.json").then((r)=>r.json()));
+const post=(messages)=>fetch("https://tanookistudios.com/api/decomp-ask",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages})}).then((r)=>r.json()).catch(()=>null);
+/* game_details: the game's own page, read as text - what it needs, the set-up steps, what players report. */
+const details=async(id)=>{const g=(await load()).find((x)=>x.id===id);if(!g)return{error:"No game with that id. Search again and use an id from the results."};const d=new DOMParser().parseFromString(await fetch("/games/"+g.slug).then((r)=>r.text()),"text/html"),t=(sel)=>[...d.querySelectorAll(sel)].map((e)=>e.textContent.replace(/\s+/g," ").trim()).join("\n");return{title:g.title,facts:t(".gstats li, dl.f dt, dl.f dd").slice(0,1500),cards:t(".hir").slice(0,3500)}};
+const lookUp=async(name,input)=>name==="search_games"?searchGames(await load(),input):name==="game_details"?details(input.id):{error:"No such look-up."};
+$("kirbyOpen").onclick=()=>{dlg.showModal();load();$("kirbyQ").focus()};$("kirbyClose").onclick=()=>dlg.close();
+dlg.addEventListener("close",()=>{history=[];log.innerHTML=""});/* the conversation ends with the box */
+$("kirbyForm").onsubmit=async(e)=>{e.preventDefault();const q=$("kirbyQ").value.trim();if(!q||busy)return;
+const say=(cls,html)=>{log.insertAdjacentHTML("beforeend",'<div class="'+cls+'">'+html+"</div>");log.scrollTop=log.scrollHeight;return log.lastElementChild};
+busy=true;$("kirbySend").disabled=true;$("kirbyQ").value="";say("kq",esc(q));const wait=say("ka","Sniffing around…");
+let r;try{r=await askKirby({question:q,history,post,lookUp})}catch{r={text:"Something went wrong on my end. Try again in a moment.",games:[]}}
+history=r.history||history;const all=await load().catch(()=>[]);
+wait.innerHTML=esc(r.text)+(r.games&&r.games.length?'<div class="kgames">'+r.games.map((g)=>{const c=all.find((x)=>x.id===g.id);return c?'<a class="btn small" href="/games/'+esc(c.slug)+'">'+esc(g.title)+"</a>":""}).join("")+"</div>":"");
+log.scrollTop=log.scrollHeight;busy=false;$("kirbySend").disabled=false;$("kirbyQ").focus()}})()</script>
+</body>
+</html>
